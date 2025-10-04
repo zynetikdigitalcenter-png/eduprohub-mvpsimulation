@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>EduPro Hub — Prototype</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <img src="assets/logo.svg" alt="EduPro Hub" class="logo">
+  </div>
+  <div class="topbar-center">EduPro Hub</div>
+  <div class="topbar-right"></div>
+</header>
+
+<main id="app">
+  <!-- Home -->
+  <section id="home" class="screen active">
+    <div class="hero card">
+      <h1>Bienvenue sur EduPro Hub</h1>
+      <p>Apprends, révise et gagne des opportunités — tout dans une seule appli.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" data-target="revision">📚 Révision IA</button>
+        <button class="btn btn-secondary" data-target="cv">📝 Générateur de CV</button>
+        <button class="btn btn-outline" data-target="marketplace">🛒 Marketplace</button>
+      </div>
+    </div>
+    <div class="cards-row">
+      <div class="mini-card" data-target="abonnement">💳 Abonnements</div>
+      <div class="mini-card" data-target="profil">👤 Mon profil</div>
+      <div class="mini-card" data-target="contact">📞 Contact</div>
+    </div>
+  </section>
+
+  <!-- Revision IA -->
+  <section id="revision" class="screen">
+    <div class="screen-header"><button class="back">⬅</button><h2>Révision IA</h2></div>
+    <div class="card">
+      <label for="q">Pose ta question (texte) :</label>
+      <input id="q" placeholder="Ex : Explique la TVA" />
+      <div class="row">
+        <button id="askBtn" class="btn btn-primary">Envoyer (–50 crédits)</button>
+        <button id="simulateAudio" class="btn btn-ghost">🎤 Vocal (simulé)</button>
+      </div>
+      <div id="iaArea" class="ia-area"></div>
+    </div>
+  </section>
+
+  <!-- CV -->
+  <section id="cv" class="screen">
+    <div class="screen-header"><button class="back">⬅</button><h2>Générateur de CV</h2></div>
+    <div class="card two-col">
+      <form id="cvForm" class="form">
+        <label>Nom complet<input id="cv_name" required></label>
+        <label>Filière / Poste<input id="cv_field" required></label>
+        <label>Compétences (séparées par ,)<textarea id="cv_skills"></textarea></label>
+        <div class="row">
+          <button class="btn btn-primary" type="submit">Générer le CV</button>
+          <button class="btn btn-outline" id="downloadCv" type="button">Télécharger (simulé)</button>
+        </div>
+      </form>
+      <div class="cv-preview card" id="cvPreview">
+        <p class="muted">Aperçu du CV s'affichera ici</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marketplace -->
+  <section id="marketplace" class="screen">
+    <div class="screen-header"><button class="back">⬅</button><h2>Marketplace</h2></div>
+    <div class="card">
+      <div class="product" data-id="p1"><h3>✔️ Cours particuliers — 1h</h3><p>Enseignant étudiant — 1500 F</p><button class="btn buy">Acheter</button></div>
+      <div class="product" data-id="p2"><h3>📝 Correction mémoire</h3><p>Correction + feedback — 3000 F</p><button class="btn buy">Acheter</button></div>
+      <div class="product" data-id="p3"><h3>💼 Aide CV & Lettre</h3><p>CV pro — 2000 F</p><button class="btn buy">Acheter</button></div>
+      <div id="marketMsg" class="muted"></div>
+    </div>
+  </section>
+
+  <!-- Abonnement simple -->
+  <section id="abonnement" class="screen">
+    <div class="screen-header"><button class="back">⬅</button><h2>Abonnements</h2></div>
+    <div class="card plans">
+      <div class="plan"><h3>Standard</h3><p>2000 F / mois</p><button class="btn select">Choisir</button></div>
+      <div class="plan featured"><h3>Premium</h3><p>5000 F / mois</p><button class="btn select">Choisir</button></div>
+      <div class="plan"><h3>Platine</h3><p>10 000 F / mois</p><button class="btn select">Choisir</button></div>
+    </div>
+  </section>
+
+  <!-- Profil -->
+  <section id="profil" class="screen">
+    <div class="screen-header"><button class="back">⬅</button><h2>Mon profil</h2></div>
+    <div class="card profile-card">
+      <img src="assets/avatar.png" class="avatar" alt="avatar">
+      <div class="profile-info">
+        <h3 id="profileName">Nitiema Wilfried</h3>
+        <p class="muted">Étudiant — Informatique</p>
+        <div class="credit">Crédits : <strong id="credits">200</strong></div>
+        <div class="row">
+          <button class="btn btn-outline" id="buyCreditsBtn">Acheter 100 crédits (150 F)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact (placeholder) -->
+  <section id="contact" class="screen">
+    <div class="screen-header"><button class="back">⬅</button><h2>Contact</h2></div>
+    <div class="card">
+      <p>Contacte-nous : <a href="mailto:hello@eduprohub.example">hello@eduprohub.example</a></p>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
